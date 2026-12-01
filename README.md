@@ -1,3 +1,20 @@
-# Lm-Chat (Comfy)
+# LM Chat для ComfyUI
 
-This is a project featuring a convenient web UI chat for Comfy and LM Studio. Text responses are integrated into the Comfy queue, preventing OOM (out-of-memory) errors during parallel operation.
+LM Chat добавляет страницу `/chat` для работы с моделями LM Studio через очередь ComfyUI.
+
+## Запуск
+
+1. Поместите папку `lm-chat` в `ComfyUI/custom_nodes/` и перезапустите ComfyUI.
+2. Запустите локальный API-сервер LM Studio. По умолчанию расширение подключается к `http://127.0.0.1:1234` с машины, на которой работает ComfyUI.
+3. Откройте [http://127.0.0.1:8188/chat](http://127.0.0.1:8188/chat) и выберите модель.
+
+## Порты и обратный туннель
+
+- **ComfyUI** по умолчанию слушает порт `8188`. Для другого порта запустите ComfyUI с `--port`, например `python main.py --port 8190`, и откройте `/chat` на этом порту.
+- **LM Studio.** Расширение подключается к порту `1234` по умолчанию. Если вы изменили его в LM Studio, укажите новый номер в `LM_STUDIO_PORT` в начале `__init__.py` и перезапустите ComfyUI. Для другого адреса задайте `GPU_QUEUE_LLM_URL` перед запуском ComfyUI. Эта переменная имеет приоритет над `LM_STUDIO_PORT`. Если API LM Studio требует токен, задайте `LM_API_TOKEN` на стороне ComfyUI.
+
+Направьте обратный туннель на адрес ComfyUI, например `http://127.0.0.1:8188`, и откройте `/chat` на публичном адресе туннеля. Для туннеля достаточно порта ComfyUI.
+
+По умолчанию **Хост API ComfyUI** совпадает с адресом страницы. Чтобы подключиться к другому экземпляру ComfyUI с LM Chat, введите его адрес и нажмите Enter. Щелчок по полю открывает историю из пяти последних успешных подключений. Пустое поле возвращает адрес страницы.
+
+Если адрес страницы и адрес API различаются, запустите целевой ComfyUI с `--enable-cors-header`, указав адрес страницы без `/chat`, например `--enable-cors-header https://chat.example.com`. Для страницы, открытой по HTTPS, указывайте HTTPS-адрес API.
